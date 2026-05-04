@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Linker Designer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Synonymous codon linker design</p>
+          <h1>Linker Designer</h1>
+        </div>
+        <div class="status-pill" id="status-pill">Ready</div>
+      </header>
+
+      <section class="workspace" aria-label="Linker design workspace">
+        <form class="control-panel" id="design-form">
+          <div class="field">
+            <label for="linkers">Protein linker sequence(s)</label>
+            <textarea id="linkers" rows="5" spellcheck="false">(GGGGS)*2</textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="count">Total linkers</label>
+              <input id="count" type="number" min="1" step="1" value="3" />
+            </div>
+            <div class="field">
+              <label for="organism">Codon preset</label>
+              <select id="organism">
+                <option value="ecoli" selected>E. coli</option>
+                <option value="human">Human</option>
+                <option value="generic">Generic</option>
+                <option value="high_gc">High GC</option>
+                <option value="low_gc">Low GC</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="candidates">Candidates</label>
+              <input id="candidates" type="number" min="100" max="50000" step="100" value="5000" />
+            </div>
+            <div class="field">
+              <label for="seed">Seed</label>
+              <input id="seed" type="number" step="1" value="7" />
+            </div>
+            <div class="field">
+              <label for="gc-target">GC target</label>
+              <input id="gc-target" type="number" min="0.2" max="0.85" step="0.01" value="0.5" />
+            </div>
+          </div>
+
+          <details>
+            <summary>Constraints</summary>
+            <div class="field">
+              <label for="avoid">Avoid DNA</label>
+              <textarea id="avoid" rows="4" spellcheck="false"></textarea>
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label for="avoid-k">Avoid k-mer</label>
+                <input id="avoid-k" type="number" min="6" max="24" step="1" value="10" />
+              </div>
+              <div class="field">
+                <label for="cross-k">Similarity k-mer</label>
+                <input id="cross-k" type="number" min="6" max="18" step="1" value="8" />
+              </div>
+              <div class="field">
+                <label for="max-homopolymer">Homopolymer max</label>
+                <input id="max-homopolymer" type="number" min="2" max="10" step="1" value="4" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="forbidden">Forbidden DNA motifs</label>
+              <input id="forbidden" type="text" spellcheck="false" placeholder="GGTCTC, CGTCTC" />
+            </div>
+          </details>
+
+          <div class="actions">
+            <button type="submit" class="primary">Generate</button>
+            <button type="button" id="copy-tsv">Copy TSV</button>
+            <button type="button" id="copy-json">Copy JSON</button>
+          </div>
+        </form>
+
+        <section class="results-panel" aria-label="Designed linkers">
+          <div class="results-header">
+            <div>
+              <p class="eyebrow">Output</p>
+              <h2>Designed DNA linkers</h2>
+            </div>
+            <div class="mini-metrics" id="mini-metrics">
+              <span>0 designs</span>
+              <span>0 warnings</span>
+            </div>
+          </div>
+
+          <div class="visual-strip" aria-hidden="true">
+            <span class="base-a"></span>
+            <span class="base-c"></span>
+            <span class="base-g"></span>
+            <span class="base-t"></span>
+            <span class="base-g"></span>
+            <span class="base-c"></span>
+            <span class="base-a"></span>
+          </div>
+
+          <div id="message" class="message"></div>
+          <div id="results" class="results-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="result-template">
+      <article class="result-card">
+        <div class="result-card-header">
+          <div>
+            <h3></h3>
+            <p class="protein"></p>
+          </div>
+          <span class="score"></span>
+        </div>
+        <code class="dna"></code>
+        <dl class="metrics"></dl>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linker-designer"
+version = "0.1.0"
+description = "Design non-repetitive codon-optimized DNA sequences for protein linkers."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "Soonwoo Hong" }
+]
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+linker-design = "linker_designer.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
