@@ -5,18 +5,21 @@ It keeps the amino acid sequence fixed while varying synonymous codons to reduce
 
 This is meant as a practical first-pass design tool for cloning. The optional `--avoid` check is a fast exact k-mer screen against supplied DNA sequences; it is useful for avoiding primer-like exact matches, but it is not a full BLAST replacement.
 
-## Quick Start
+## Use the App
 
-### Web App
+### Browser Version
 
-Open [docs/index.html](docs/index.html) in a browser for the no-install version.
-If this repository is published with GitHub Pages from the `docs/` folder, the same app can be shared as a normal web link.
+The easiest way to use Linker Designer is the browser version. If the project maintainer has enabled GitHub Pages, open the published project website and use the form directly.
 
-The web app runs fully in the browser. No sequence is uploaded to a server.
+The browser app runs fully on your computer. No sequence is uploaded to a server.
+
+To use the browser app from a downloaded copy of this repository, open [docs/index.html](docs/index.html) in a web browser.
 
 ### Python CLI
 
-From this folder:
+The command-line version is useful for scripting, batch design, and reproducible runs.
+
+From the repository root:
 
 ```bash
 python3 -m linker_designer GGGGSGGGGS --count 3 --organism ecoli --seed 7
@@ -101,37 +104,49 @@ Lower scores are better. The scorer rewards codon usage while penalizing:
 
 Because the search is stochastic, use `--seed` when you want reproducible output and increase `--candidates` when you want a deeper search.
 
-## Testing
+## Development
 
 ```bash
 python3 -m unittest discover
 ```
 
-## Deployment Options
+## Deployment
 
-### GitHub Pages Web App
+Deployment is only needed by maintainers who want to publish or distribute the tool. Regular users can use the hosted browser app or run the files locally.
 
-This is the easiest option for collaborators who are not comfortable with Python.
+### GitHub Pages
 
-1. Push this project to GitHub.
-2. Open the repository on GitHub.
-3. Go to `Settings` -> `Pages`.
-4. Under `Build and deployment`, set `Source` to `Deploy from a branch`.
-5. Choose the `main` branch and the `/docs` folder.
-6. Click `Save`.
-7. Wait for GitHub to publish the site. The URL will look like `https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/`.
+This repository includes a static web app in [docs/](docs/). It can be published with GitHub Pages without a backend or build step.
+
+For a repository maintainer:
+
+1. Push the repository to GitHub.
+2. In the GitHub repository, open `Settings` -> `Pages`.
+3. Under `Build and deployment`, set `Source` to `Deploy from a branch`.
+4. Choose the `main` branch and the `/docs` folder.
+5. Save the setting.
+
+After GitHub Pages is enabled, future changes to `docs/index.html`, `docs/styles.css`, or `docs/app.js` are published by committing and pushing to `main`:
+
+```bash
+git add docs README.md linker_designer tests
+git commit -m "Describe the change"
+git push
+```
+
+GitHub usually updates the Pages site within a few minutes. If the page still looks old, refresh the browser cache.
 
 ### Desktop Executable
 
-For a local executable, use PyInstaller from a Python environment:
+Maintainers can also package the CLI as a desktop executable with PyInstaller:
 
 ```bash
 python3 -m pip install pyinstaller
 python3 -m PyInstaller --onefile --name linker-design linker_designer/cli.py
 ```
 
-The executable appears in `dist/`. Build on the same operating system that your collaborator will use.
+The executable appears in `dist/`. Build on the same operating system that the target users will run.
 
 ### Streamlit or Flask
 
-A server-backed web app is also possible, but it adds hosting and dependency management. For this project, GitHub Pages is simpler because the static browser app does not need a backend.
+A server-backed web app is possible, but it adds hosting and dependency management. For this project, GitHub Pages is usually simpler because the static browser app does not need a backend.
