@@ -73,6 +73,144 @@ const HUMAN_RAW = {
   G: { GGT: 10.8, GGC: 22.2, GGA: 16.5, GGG: 16.5 }
 };
 
+const YEAST_RAW = {
+  F: { TTT: 26.1, TTC: 18.4 },
+  L: { TTA: 26.2, TTG: 27.2, CTT: 12.3, CTC: 5.4, CTA: 13.4, CTG: 10.5 },
+  I: { ATT: 30.1, ATC: 17.2, ATA: 17.8 },
+  M: { ATG: 20.9 },
+  V: { GTT: 22.1, GTC: 11.8, GTA: 11.8, GTG: 10.8 },
+  S: { TCT: 23.5, TCC: 14.2, TCA: 18.7, TCG: 8.6, AGT: 14.2, AGC: 9.8 },
+  P: { CCT: 13.5, CCC: 6.8, CCA: 18.3, CCG: 5.3 },
+  T: { ACT: 20.3, ACC: 12.7, ACA: 17.8, ACG: 8.0 },
+  A: { GCT: 21.2, GCC: 12.6, GCA: 16.2, GCG: 6.2 },
+  Y: { TAT: 18.8, TAC: 14.8 },
+  H: { CAT: 13.6, CAC: 7.8 },
+  Q: { CAA: 27.3, CAG: 12.1 },
+  N: { AAT: 35.7, AAC: 24.8 },
+  K: { AAA: 41.9, AAG: 30.8 },
+  D: { GAT: 37.6, GAC: 20.2 },
+  E: { GAA: 45.6, GAG: 19.2 },
+  C: { TGT: 8.1, TGC: 4.8 },
+  W: { TGG: 10.4 },
+  R: { CGT: 6.4, CGC: 2.6, CGA: 3.0, CGG: 1.7, AGA: 21.3, AGG: 9.2 },
+  G: { GGT: 23.9, GGC: 9.8, GGA: 10.9, GGG: 6.0 }
+};
+
+const MOUSE_RAW = {
+  F: { TTT: 17.2, TTC: 21.8 },
+  L: { TTA: 6.7, TTG: 13.4, CTT: 13.4, CTC: 20.2, CTA: 8.1, CTG: 39.5 },
+  I: { ATT: 15.4, ATC: 22.5, ATA: 7.4 },
+  M: { ATG: 22.8 },
+  V: { GTT: 10.7, GTC: 15.4, GTA: 7.4, GTG: 28.4 },
+  S: { TCT: 16.2, TCC: 18.1, TCA: 11.8, TCG: 4.2, AGT: 12.7, AGC: 19.7 },
+  P: { CCT: 18.4, CCC: 18.2, CCA: 17.3, CCG: 6.2 },
+  T: { ACT: 13.7, ACC: 19.0, ACA: 16.0, ACG: 5.6 },
+  A: { GCT: 20.0, GCC: 26.0, GCA: 15.8, GCG: 6.4 },
+  Y: { TAT: 12.2, TAC: 16.1 },
+  H: { CAT: 10.6, CAC: 15.3 },
+  Q: { CAA: 12.0, CAG: 34.1 },
+  N: { AAT: 15.6, AAC: 20.3 },
+  K: { AAA: 21.9, AAG: 33.6 },
+  D: { GAT: 21.0, GAC: 26.0 },
+  E: { GAA: 27.0, GAG: 39.4 },
+  C: { TGT: 11.4, TGC: 12.3 },
+  W: { TGG: 12.5 },
+  R: { CGT: 4.7, CGC: 9.4, CGA: 6.6, CGG: 10.2, AGA: 12.1, AGG: 12.2 },
+  G: { GGT: 11.4, GGC: 21.2, GGA: 16.8, GGG: 15.2 }
+};
+
+const CHO_RAW = {
+  F: { TTT: 19.6, TTC: 22.0 },
+  L: { TTA: 6.4, TTG: 14.1, CTT: 13.2, CTC: 18.4, CTA: 7.6, CTG: 38.8 },
+  I: { ATT: 17.4, ATC: 24.8, ATA: 6.9 },
+  M: { ATG: 23.0 },
+  V: { GTT: 11.6, GTC: 15.7, GTA: 7.8, GTG: 30.1 },
+  S: { TCT: 16.0, TCC: 16.5, TCA: 10.3, TCG: 3.4, AGT: 11.4, AGC: 16.4 },
+  P: { CCT: 16.7, CCC: 17.0, CCA: 15.6, CCG: 4.3 },
+  T: { ACT: 14.1, ACC: 20.3, ACA: 15.7, ACG: 4.5 },
+  A: { GCT: 22.4, GCC: 25.9, GCA: 16.3, GCG: 5.0 },
+  Y: { TAT: 13.1, TAC: 16.4 },
+  H: { CAT: 10.2, CAC: 12.9 },
+  Q: { CAA: 10.3, CAG: 33.4 },
+  N: { AAT: 17.4, AAC: 21.2 },
+  K: { AAA: 24.6, AAG: 38.4 },
+  D: { GAT: 24.6, GAC: 28.1 },
+  E: { GAA: 28.4, GAG: 41.1 },
+  C: { TGT: 9.1, TGC: 10.3 },
+  W: { TGG: 13.1 },
+  R: { CGT: 5.6, CGC: 9.3, CGA: 7.2, CGG: 10.1, AGA: 10.1, AGG: 10.2 },
+  G: { GGT: 12.8, GGC: 21.3, GGA: 15.8, GGG: 13.4 }
+};
+
+const ZEBRAFISH_RAW = {
+  F: { TTT: 18.2, TTC: 20.8 },
+  L: { TTA: 7.0, TTG: 12.3, CTT: 12.7, CTC: 17.0, CTA: 6.2, CTG: 37.6 },
+  I: { ATT: 16.5, ATC: 23.7, ATA: 7.7 },
+  M: { ATG: 25.5 },
+  V: { GTT: 14.1, GTC: 14.8, GTA: 6.7, GTG: 28.3 },
+  S: { TCT: 16.9, TCC: 15.2, TCA: 13.2, TCG: 5.6, AGT: 13.2, AGC: 18.4 },
+  P: { CCT: 16.6, CCC: 12.7, CCA: 15.7, CCG: 8.2 },
+  T: { ACT: 14.5, ACC: 16.2, ACA: 17.0, ACG: 7.4 },
+  A: { GCT: 20.9, GCC: 19.5, GCA: 16.6, GCG: 8.6 },
+  Y: { TAT: 12.6, TAC: 17.0 },
+  H: { CAT: 10.9, CAC: 14.8 },
+  Q: { CAA: 11.8, CAG: 33.5 },
+  N: { AAT: 16.3, AAC: 24.1 },
+  K: { AAA: 29.3, AAG: 30.7 },
+  D: { GAT: 24.8, GAC: 27.8 },
+  E: { GAA: 24.4, GAG: 42.8 },
+  C: { TGT: 11.3, TGC: 11.2 },
+  W: { TGG: 11.6 },
+  R: { CGT: 6.9, CGC: 9.6, CGA: 6.7, CGG: 6.6, AGA: 14.3, AGG: 10.2 },
+  G: { GGT: 13.7, GGC: 17.2, GGA: 21.5, GGG: 10.0 }
+};
+
+const DROSOPHILA_RAW = {
+  F: { TTT: 13.2, TTC: 21.8 },
+  L: { TTA: 4.5, TTG: 16.1, CTT: 9.0, CTC: 13.8, CTA: 8.2, CTG: 38.2 },
+  I: { ATT: 16.6, ATC: 22.9, ATA: 9.5 },
+  M: { ATG: 23.6 },
+  V: { GTT: 11.0, GTC: 13.9, GTA: 6.4, GTG: 27.8 },
+  S: { TCT: 7.0, TCC: 19.6, TCA: 7.8, TCG: 16.6, AGT: 11.5, AGC: 20.4 },
+  P: { CCT: 6.9, CCC: 18.1, CCA: 13.5, CCG: 15.8 },
+  T: { ACT: 9.5, ACC: 21.3, ACA: 11.0, ACG: 14.4 },
+  A: { GCT: 14.4, GCC: 33.6, GCA: 12.8, GCG: 14.0 },
+  Y: { TAT: 10.8, TAC: 18.4 },
+  H: { CAT: 10.8, CAC: 16.2 },
+  Q: { CAA: 15.6, CAG: 36.1 },
+  N: { AAT: 21.0, AAC: 26.2 },
+  K: { AAA: 17.0, AAG: 39.5 },
+  D: { GAT: 27.6, GAC: 24.6 },
+  E: { GAA: 21.1, GAG: 42.5 },
+  C: { TGT: 5.4, TGC: 13.2 },
+  W: { TGG: 9.9 },
+  R: { CGT: 8.8, CGC: 18.0, CGA: 8.4, CGG: 8.2, AGA: 5.1, AGG: 6.3 },
+  G: { GGT: 13.3, GGC: 26.7, GGA: 18.0, GGG: 4.7 }
+};
+
+const ARABIDOPSIS_RAW = {
+  F: { TTT: 21.8, TTC: 20.7 },
+  L: { TTA: 12.7, TTG: 20.9, CTT: 24.1, CTC: 16.1, CTA: 9.9, CTG: 9.8 },
+  I: { ATT: 21.5, ATC: 18.5, ATA: 12.6 },
+  M: { ATG: 24.5 },
+  V: { GTT: 27.2, GTC: 12.8, GTA: 9.9, GTG: 17.4 },
+  S: { TCT: 25.2, TCC: 11.2, TCA: 18.3, TCG: 9.3, AGT: 14.0, AGC: 11.3 },
+  P: { CCT: 18.7, CCC: 5.3, CCA: 16.1, CCG: 8.6 },
+  T: { ACT: 17.5, ACC: 10.3, ACA: 15.7, ACG: 7.7 },
+  A: { GCT: 28.3, GCC: 10.3, GCA: 17.5, GCG: 9.0 },
+  Y: { TAT: 14.6, TAC: 13.7 },
+  H: { CAT: 13.8, CAC: 8.7 },
+  Q: { CAA: 19.4, CAG: 15.2 },
+  N: { AAT: 22.3, AAC: 20.9 },
+  K: { AAA: 30.8, AAG: 32.7 },
+  D: { GAT: 36.6, GAC: 17.2 },
+  E: { GAA: 34.3, GAG: 32.2 },
+  C: { TGT: 10.5, TGC: 7.2 },
+  W: { TGG: 12.5 },
+  R: { CGT: 9.0, CGC: 3.8, CGA: 6.3, CGG: 4.9, AGA: 19.0, AGG: 11.0 },
+  G: { GGT: 22.2, GGC: 9.2, GGA: 24.2, GGG: 10.2 }
+};
+
 const GENERIC_RAW = Object.fromEntries(
   Object.entries(AA_TO_CODONS).map(([aa, codons]) => [
     aa,
@@ -94,6 +232,12 @@ function gcBiasRaw(preference) {
 const USAGES = {
   ecoli: normalizeUsage(ECOLI_RAW),
   human: normalizeUsage(HUMAN_RAW),
+  mouse: normalizeUsage(MOUSE_RAW),
+  cho: normalizeUsage(CHO_RAW),
+  yeast: normalizeUsage(YEAST_RAW),
+  zebrafish: normalizeUsage(ZEBRAFISH_RAW),
+  drosophila: normalizeUsage(DROSOPHILA_RAW),
+  arabidopsis: normalizeUsage(ARABIDOPSIS_RAW),
   generic: normalizeUsage(GENERIC_RAW),
   high_gc: normalizeUsage(gcBiasRaw(0.75)),
   low_gc: normalizeUsage(gcBiasRaw(0.25))

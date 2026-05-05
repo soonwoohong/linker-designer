@@ -8,7 +8,7 @@ import json
 import sys
 from typing import Iterable, Optional
 
-from .codons import BUILTIN_USAGES
+from .codons import PRIMARY_USAGE_PRESETS
 from .design import DesignConfig, design_linkers
 
 
@@ -32,7 +32,7 @@ def build_parser() -> argparse.ArgumentParser:
         "-o",
         "--organism",
         default="ecoli",
-        help=f"Codon usage preset. Built-ins: {', '.join(sorted(BUILTIN_USAGES))}. Default: ecoli.",
+        help=f"Codon usage preset. Built-ins: {', '.join(PRIMARY_USAGE_PRESETS)}. Default: ecoli.",
     )
     parser.add_argument(
         "--codon-usage-json",

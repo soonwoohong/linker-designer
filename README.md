@@ -53,7 +53,7 @@ python3 -m linker_designer GGGGSGGGGS \
 
 - Protein linker sequence(s): standard one-letter amino acid codes.
 - Repeat shorthand: `(GGGGS)*3`, `GGGGS*3`, or `GGGGSx3`.
-- Organism/codon preset: `ecoli`, `human`, `generic`, `high_gc`, or `low_gc`.
+- Organism/codon preset: `ecoli`, `human`, `mouse`, `cho`, `yeast`, `zebrafish`, `drosophila`, `arabidopsis`, `generic`, `high_gc`, or `low_gc`.
 - Optional background DNA: raw DNA, plain text, or FASTA files via `--avoid`.
 - Optional forbidden DNA motifs/sites via `--forbidden-motif`.
 
@@ -62,6 +62,8 @@ If you provide one protein sequence and `--count 5`, the program designs five di
 ## Custom Codon Usage
 
 Built-in codon usage presets are lightweight defaults. For serious construct design, use a project- or organism-specific table:
+
+The organism presets use per-thousand codon frequencies from Kazusa/CUTG-style codon usage tables, normalized within each amino acid before sampling.
 
 ```json
 {

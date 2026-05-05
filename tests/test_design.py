@@ -1,5 +1,6 @@
 import unittest
 
+from linker_designer.codons import get_usage
 from linker_designer.design import DesignConfig, design_linkers
 from linker_designer.sequence import longest_exact_palindrome, translate_dna
 
@@ -36,6 +37,32 @@ class LinkerDesignerTests(unittest.TestCase):
         )
 
         self.assertEqual(designs[0].metrics["avoid_sequence_kmer_hits"], 0)
+
+    def test_common_organism_presets_and_aliases_are_available(self):
+        presets = (
+            "yeast",
+            "S. cerevisiae",
+            "s_cerevisiae",
+            "mouse",
+            "Mus musculus",
+            "m_musculus",
+            "cho",
+            "c_griseus",
+            "zebrafish",
+            "d_rerio",
+            "drosophila",
+            "d_melanogaster",
+            "arabidopsis",
+            "a_thaliana",
+        )
+
+        for preset in presets:
+            usage = get_usage(preset)
+            self.assertIn("G", usage)
+            self.assertIn("GGT", usage["G"])
+
+        designs = design_linkers(["GGGGS"], DesignConfig(organism="yeast", seed=4, candidates_per_linker=300))
+        self.assertEqual(translate_dna(designs[0].dna), "GGGGS")
 
 
 if __name__ == "__main__":
