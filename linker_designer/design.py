@@ -38,6 +38,7 @@ class DesignConfig:
     codon_strictness: float = 0.55
     gc_target: Optional[float] = None
     max_homopolymer: int = 4
+    max_tandem_repeat: int = 2
     palindrome_min: int = 6
     repeat_k_min: int = 4
     repeat_k_max: int = 12
@@ -95,6 +96,8 @@ def design_linkers(linker_proteins: Sequence[str], config: Optional[DesignConfig
         raise ValueError("At least one linker protein sequence is required.")
 
     config = config or DesignConfig()
+    if config.max_tandem_repeat < 1:
+        raise ValueError("max_tandem_repeat must be at least 1.")
     proteins = _expand_requested_linkers(linker_proteins, config.count)
     codon_usage = config.load_codon_usage()
     forbidden = tuple(normalize_dna(motif) for motif in config.forbidden_motifs if normalize_dna(motif))
@@ -219,8 +222,8 @@ def _score_candidate(
     metrics["repeated_internal_kmers"] = repeated
 
     tandem_count, tandem_unit = max_tandem_repeat(dna)
-    if tandem_count > 2:
-        score += config.tandem_weight * (tandem_count - 2) ** 2 * max(1, len(tandem_unit))
+    if tandem_count > config.max_tandem_repeat:
+        score += config.tandem_weight * (tandem_count - config.max_tandem_repeat) ** 2 * max(1, len(tandem_unit))
     metrics["max_tandem_repeat_count"] = tandem_count
     metrics["max_tandem_repeat_unit"] = tandem_unit
 
@@ -307,6 +310,8 @@ def _warnings(metrics: Mapping[str, object], config: DesignConfig) -> list[str]:
     warnings: list[str] = []
     if metrics["longest_homopolymer"] > config.max_homopolymer:
         warnings.append("homopolymer_above_limit")
+    if metrics["max_tandem_repeat_count"] > config.max_tandem_repeat:
+        warnings.append("tandem_repeat_above_limit")
     if metrics["longest_exact_palindrome"] >= config.palindrome_min:
         warnings.append("palindrome_detected")
     if metrics["identical_to_previous_linker"]:

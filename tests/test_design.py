@@ -22,6 +22,15 @@ class LinkerDesignerTests(unittest.TestCase):
     def test_palindrome_metric_detects_exact_reverse_complement_palindrome(self):
         self.assertEqual(longest_exact_palindrome("AAAGAATTCTTT", min_len=6), 12)
 
+    def test_tandem_repeat_limit_can_emit_warning(self):
+        designs = design_linkers(
+            ["GGGGS"],
+            DesignConfig(seed=1, candidates_per_linker=200, max_tandem_repeat=1),
+        )
+
+        self.assertGreater(designs[0].metrics["max_tandem_repeat_count"], 1)
+        self.assertIn("tandem_repeat_above_limit", designs[0].metrics["warnings"])
+
     def test_avoid_sequence_penalty_steers_away_from_exact_kmers(self):
         avoid = "GGTGGCGGAGGGAGCGGTGGCGGAGGGAGC"
         designs = design_linkers(

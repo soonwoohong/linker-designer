@@ -80,6 +80,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Preferred maximum homopolymer length before penalties apply. Default: 4.",
     )
     parser.add_argument(
+        "--max-tandem-repeat",
+        type=int,
+        default=2,
+        help="Preferred maximum adjacent repeat count before penalties apply. Default: 2.",
+    )
+    parser.add_argument(
         "--palindrome-min",
         type=int,
         default=6,
@@ -114,6 +120,7 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
             codon_strictness=args.codon_strictness,
             gc_target=args.gc_target,
             max_homopolymer=args.max_homopolymer,
+            max_tandem_repeat=args.max_tandem_repeat,
             palindrome_min=args.palindrome_min,
             cross_k=args.cross_k,
             avoid_k=args.avoid_k,
@@ -158,7 +165,7 @@ def _write_tsv(designs) -> None:
             "warnings": ",".join(design.metrics.get("warnings", [])),
         }
         for field in fieldnames:
-            if field in design.metrics:
+            if field != "warnings" and field in design.metrics:
                 row[field] = design.metrics[field]
         writer.writerow(row)
 

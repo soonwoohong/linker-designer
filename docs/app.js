@@ -298,6 +298,7 @@ function readConfig() {
     seed,
     gcTarget: parseNumber("#gc-target", 0.5),
     maxHomopolymer: parseInteger("#max-homopolymer", 4),
+    maxTandemRepeat: parseInteger("#max-tandem-repeat", 2),
     palindromeMin: 6,
     repeatKMin: 4,
     repeatKMax: 12,
@@ -390,7 +391,9 @@ function scoreCandidate(dna, protein, usage, previousDna, avoidIndex, config) {
   metrics.repeated_internal_kmers = repeated;
 
   const tandem = maxTandemRepeat(dna);
-  if (tandem.count > 2) score += 9.0 * (tandem.count - 2) ** 2 * Math.max(1, tandem.unit.length);
+  if (tandem.count > config.maxTandemRepeat) {
+    score += 9.0 * (tandem.count - config.maxTandemRepeat) ** 2 * Math.max(1, tandem.unit.length);
+  }
   metrics.max_tandem_repeat_count = tandem.count;
   metrics.max_tandem_repeat_unit = tandem.unit;
 
@@ -647,6 +650,7 @@ function countOccurrences(text, pattern) {
 function warnings(metrics, config) {
   const output = [];
   if (metrics.longest_homopolymer > config.maxHomopolymer) output.push("homopolymer");
+  if (metrics.max_tandem_repeat_count > config.maxTandemRepeat) output.push("tandem");
   if (metrics.longest_exact_palindrome >= config.palindromeMin) output.push("palindrome");
   if (metrics.identical_to_previous_linker) output.push("identical");
   if (metrics.avoid_sequence_kmer_hits) output.push("avoid-hit");

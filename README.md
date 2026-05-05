@@ -52,6 +52,14 @@ python3 -m linker_designer GGGGSGGGGS \
   --forbidden-motif CGTCTC
 ```
 
+To make tandem repeats stricter:
+
+```bash
+python3 -m linker_designer "(GGGGS)*3" \
+  --count 2 \
+  --max-tandem-repeat 2
+```
+
 ## Inputs
 
 - Protein linker sequence(s): standard one-letter amino acid codes.
@@ -59,6 +67,7 @@ python3 -m linker_designer GGGGSGGGGS \
 - Organism/codon preset: `ecoli`, `human`, `mouse`, `cho`, `yeast`, `zebrafish`, `drosophila`, `arabidopsis`, `generic`, `high_gc`, or `low_gc`.
 - Optional background DNA: raw DNA, plain text, or FASTA files via `--avoid`.
 - Optional forbidden DNA motifs/sites via `--forbidden-motif`.
+- Optional tandem repeat limit via `--max-tandem-repeat`.
 
 If you provide one protein sequence and `--count 5`, the program designs five distinct DNA encodings of that same linker. If you provide several linker protein sequences, it designs one per sequence unless `--count` is specified.
 
@@ -109,44 +118,3 @@ Because the search is stochastic, use `--seed` when you want reproducible output
 ```bash
 python3 -m unittest discover
 ```
-
-## Deployment
-
-Deployment is only needed by maintainers who want to publish or distribute the tool. Regular users can use the hosted browser app or run the files locally.
-
-### GitHub Pages
-
-This repository includes a static web app in [docs/](docs/). It can be published with GitHub Pages without a backend or build step.
-
-For a repository maintainer:
-
-1. Push the repository to GitHub.
-2. In the GitHub repository, open `Settings` -> `Pages`.
-3. Under `Build and deployment`, set `Source` to `Deploy from a branch`.
-4. Choose the `main` branch and the `/docs` folder.
-5. Save the setting.
-
-After GitHub Pages is enabled, future changes to `docs/index.html`, `docs/styles.css`, or `docs/app.js` are published by committing and pushing to `main`:
-
-```bash
-git add docs README.md linker_designer tests
-git commit -m "Describe the change"
-git push
-```
-
-GitHub usually updates the Pages site within a few minutes. If the page still looks old, refresh the browser cache.
-
-### Desktop Executable
-
-Maintainers can also package the CLI as a desktop executable with PyInstaller:
-
-```bash
-python3 -m pip install pyinstaller
-python3 -m PyInstaller --onefile --name linker-design linker_designer/cli.py
-```
-
-The executable appears in `dist/`. Build on the same operating system that the target users will run.
-
-### Streamlit or Flask
-
-A server-backed web app is possible, but it adds hosting and dependency management. For this project, GitHub Pages is usually simpler because the static browser app does not need a backend.
